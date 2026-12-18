@@ -67,3 +67,11 @@ pre.correcao{background:#0e0c0a;border:1px solid var(--borda);border-radius:8px;
 .carregando-skeleton .carimbo{color:var(--ferrugem);animation:carregando-pulso 1.2s ease-in-out infinite alternate}
 @keyframes carregando-pulso{from{opacity:.55}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.carregando-skeleton .carimbo{animation:none}}
+
+/* Elevação ESP-07: safe-area em telas com notch */
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+/* data-elevacao-a11y (ESP-16) */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
