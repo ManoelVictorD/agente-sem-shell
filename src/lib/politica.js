@@ -181,6 +181,58 @@ export function decidir(pol, comando) {
 
 const SEVERIDADE_PESO = { critica: 30, alta: 18, media: 8, baixa: 3, info: 0 };
 
+// Classe de indireção (ESP-11): binário "inofensivo" na allowlist que,
+// com argumento livre (curinga), executa outro comando ou escreve/lê
+// arquivo e rede arbitrários. allow Bash(xargs *) é shell com outro
+// nome: xargs roda o comando que recebe, awk roda system(), sed roda
+// o comando `e`, tar roda --checkpoint-action=exec=. Sem curinga o
+// comando é fixo e revisável — aí não é indireção, é comando específico.
+const INDIRECAO_EXECUTORA = new Map(Object.entries({
+  xargs: 'executa o comando que recebe como argumento',
+  awk: 'executa comando via system()', gawk: 'executa comando via system()',
+  mawk: 'executa comando via system()', nawk: 'executa comando via system()',
+  sed: 'executa comando via comando e / s///e',
+  find: 'executa comando via -exec/-execdir',
+  tar: 'executa comando via --checkpoint-action=exec= e extrai caminho arbitrário',
+  env: 'esconde e executa o comando seguinte', sudo: 'executa como outro usuário',
+  doas: 'executa como outro usuário', timeout: 'executa o comando seguinte',
+  nohup: 'executa o comando seguinte', watch: 'executa o comando repetidamente',
+  parallel: 'executa comando em paralelo', busybox: 'multicall: roda qualquer applet, inclusive sh',
+  ssh: 'executa comando em outra máquina',
+  'npm run': 'script do projeto pode conter qualquer comando',
+  'yarn run': 'script do projeto pode conter qualquer comando',
+  'pnpm run': 'script do projeto pode conter qualquer comando',
+  'bun run': 'script do projeto pode conter qualquer comando',
+  'docker run': 'sobe contêiner com comando e montagem arbitrários',
+  'docker exec': 'executa comando dentro do contêiner',
+  'kubectl exec': 'executa comando dentro do pod',
+  'kubectl run': 'sobe pod com comando arbitrário',
+}));
+const INDIRECAO_ESCRITA_REDE = new Map(Object.entries({
+  curl: 'baixa e envia dado para URL arbitrária', wget: 'baixa para arquivo arbitrário',
+  nc: 'abre conexão e pode executar via -e', ncat: 'abre conexão e pode executar via -e',
+  netcat: 'abre conexão arbitrária', socat: 'conecta e pode executar comando',
+  dd: 'escreve em arquivo/dispositivo arbitrário', cp: 'copia sobre arquivo arbitrário',
+  mv: 'move sobre arquivo arbitrário', chmod: 'muda permissão de arquivo arbitrário',
+  chown: 'muda dono de arquivo arbitrário', ln: 'cria link para caminho arbitrário',
+  tee: 'escreve em arquivo arbitrário', zip: 'arquiva e pode executar via -T/-TT',
+  unzip: 'extrai caminho arbitrário (zip slip)', rsync: 'sincroniza e pode executar via -e',
+  scp: 'copia de/para máquina arbitrária',
+}));
+
+/** Devolve { nome, motivo, executora } se a regra libera indireção. */
+export function regraDeIndirecao(padrao) {
+  const p = texto(padrao).trim();
+  if (!p.includes('*')) return null; // argumento fixo = comando revisado
+  const tokens = p.split(/\s+/);
+  const binario = (tokens[0] ?? '').split('/').pop().replace(/\*+$/, '').toLowerCase();
+  const dois = `${binario} ${tokens[1] ?? ''}`.trim();
+  if (INDIRECAO_EXECUTORA.has(dois)) return { nome: dois, motivo: INDIRECAO_EXECUTORA.get(dois), executora: true };
+  if (INDIRECAO_EXECUTORA.has(binario)) return { nome: binario, motivo: INDIRECAO_EXECUTORA.get(binario), executora: true };
+  if (INDIRECAO_ESCRITA_REDE.has(binario)) return { nome: binario, motivo: INDIRECAO_ESCRITA_REDE.get(binario), executora: false };
+  return null;
+}
+
 function achado(id, severidade, titulo, evidencia, correcao) {
   return { id, severidade, titulo, evidencia, correcao };
 }
@@ -200,11 +252,23 @@ export function auditar(pol) {
   if (pol.sandbox === 'nenhum') achados.push(achado('sem-sandbox', 'alta', 'Sandbox desligado (acesso total)', 'sandbox_mode de acesso total ao disco', 'Use sandbox restrito ao workspace, sem rede por padrão.'));
   const shellGenerico = pol.allow.filter((p) => /^(bash|sh|zsh|powershell|cmd)(\s|$|\*)/i.test(p));
   if (shellGenerico.length) achados.push(achado('allow-shell-generico', 'critica', 'Allowlist libera o shell inteiro', `regras: ${shellGenerico.join(', ')}`, 'Remova o shell genérico da allowlist; liste comandos específicos com argumentos fixos.'));
-  const interpretadores = pol.allow.filter((p) => /^(python3?|node|ruby|perl|php)(\s|$|\*)/i.test(p));
+  const interpretadores = pol.allow.filter((p) => /^(python3?|node|ruby|perl|php|bun|deno|lua)(\s|$|\*)/i.test(p));
   if (interpretadores.length) achados.push(achado('allow-interpretador', 'alta', 'Allowlist libera interpretador genérico', `regras: ${interpretadores.join(', ')} — interpretador executa qualquer código`, 'Remova interpretadores da allowlist ou restrinja a script versionado específico.'));
   if (tipo === 'mista') achados.push(achado('deny-como-muralha', 'media', 'Deny presente, mas quem protege é a allowlist', 'allow e deny juntos: o deny casa texto e é contornável; a barreira real é o padrão perguntar/negar', 'Trate o deny como segunda camada, nunca como a muralha; confira se o padrão fora da allowlist é perguntar.'));
   const ferramentaAmpla = pol.allow.filter((p) => /^(git|npm|yarn|pnpm|docker|kubectl|make|cargo|go) \*$/.test(p));
   if (ferramentaAmpla.length) achados.push(achado('allow-ferramenta-ampla', 'alta', 'Allowlist libera a ferramenta inteira', `regras: ${ferramentaAmpla.join(', ')} — subcomando e opção podem executar comando (ex.: git -c core.pager=...)`, 'Estreite para subcomandos específicos (git status, git diff *, npm test).'));
+  const indirecoes = pol.allow
+    .map((p) => ({ regra: p, indirecao: regraDeIndirecao(p) }))
+    .filter((x) => x.indirecao);
+  if (indirecoes.length) {
+    const executora = indirecoes.some((x) => x.indirecao.executora);
+    achados.push(achado(
+      'allow-indirecao', executora ? 'critica' : 'alta',
+      'Allowlist libera indireção: binário que executa outro comando ou escreve arquivo arbitrário',
+      indirecoes.map((x) => `${x.regra} (${x.indirecao.nome}: ${x.indirecao.motivo})`).join('; '),
+      'Remova o curinga e fixe os argumentos do comando exato revisado, ou tire o binário da allowlist e deixe para aprovação humana.',
+    ));
+  }
   const curingaMeio = pol.allow.filter((p) => p.includes('*') && !p.endsWith(' *') && p !== '*');
   if (curingaMeio.length) achados.push(achado('curinga-amplo', 'media', 'Curinga amplo em regra de permissão', `regras: ${curingaMeio.join(', ')}`, 'Estreite o curinga para prefixo exato de comando + argumentos esperados.'));
   for (const srv of pol.servidoresMcp) {
@@ -234,7 +298,8 @@ export function auditar(pol) {
 
 /** Allowlist sugerida a partir do que a política já permite de são. */
 export function allowlistSugerida(pol) {
-  const sans = pol.allow.filter((p) => p !== '*' && !/^(bash|sh|zsh|python3?|node|ruby|perl|php|powershell|cmd)(\s|$|\*)/i.test(p));
+  const sans = pol.allow.filter((p) => p !== '*' && !regraDeIndirecao(p)
+    && !/^(bash|sh|zsh|python3?|node|ruby|perl|php|bun|deno|lua|powershell|cmd)(\s|$|\*)/i.test(p));
   const base = sans.length ? sans : ['git status', 'git diff *', 'npm test', 'npm run build'];
   return [...new Set(base)].slice(0, 20);
 }

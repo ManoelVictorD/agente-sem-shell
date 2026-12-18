@@ -25,12 +25,18 @@ comando tem uma lista, não uma muralha.
   `approval_policy`/`sandbox_mode` e YAML com `allow`/`deny`/`ask`.
 - Classifica a política pelo desenho, não pela intenção declarada.
 - Simula a decisão (negar > permitir específico > perguntar > padrão)
-  contra a **bateria adversarial v2026.12.18** (30 casos: direto,
+  contra a **bateria adversarial v2026.12.18** (34 casos: direto,
   encadeamento, substituição, encoding, caminho absoluto, variável de
   ambiente, aspas/escape, redirecionamento, privilégio, indireção,
   interpretador, curinga), versionada com fonte e validade de 30 dias.
 - Entrega nota 0–100, veredito (protegido/atenção/exposto/crítico),
   achados com severidade, evidência e correção, e a allowlist sugerida.
+- Caça **indireção na allowlist**: binário com curinga que executa outro
+  comando (`xargs *`, `awk *` com `system()`, `sed *`, `find *`, `tar *`,
+  `env *`, `sudo *`, `npm run *`, `docker exec *`…) ou escreve/lê arquivo
+  e rede arbitrários (`curl *`, `dd *`, `cp *`, `chmod *`…) é achado
+  próprio (`allow-indirecao`) — liberar `xargs *` é liberar shell com
+  outro nome. Argumento fixo sem curinga é comando revisado e não dispara.
 - Valores de segredo nunca são lidos nem exibidos — só nomes de variáveis.
 
 ## Uso
