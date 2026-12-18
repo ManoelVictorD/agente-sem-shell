@@ -22,3 +22,26 @@ back-end, banco, container, ML, domínio próprio). Não contemplado: nenhum
 item aplicável. Inserido agora: bateria adversarial como dado versionado
 com frescor; guarda anti-execução em teste. Cadeia referência→decisão→
 evidência no documento de arsenal.
+
+## Passada cética independente — 18/12/2026 05:30 (-03)
+
+Auditor diferente do construtor, sem herdar veredito, sobre o HEAD
+`0a1afca` e a demo ao vivo (bytes frescos baixados de
+manoelvictord.github.io; build local reproduz os mesmos hashes de asset
+do ar: `index-DeSEr00j.js`/`index-CkeMIG9G.css`). Screenshots frescos
+1440/768/390 olhados com rubrica (sobreposição, fora de card, corte,
+overflow, colisão, alinhamento, contraste, identidade): nenhum achado;
+cela de terminal escura com grade de barras e carimbo, sem gêmeo com o
+funil claro do outro repo da frente nem padrão genérico. Console zero
+(erros+avisos) nos 3 viewports, axe 0 violações em navegador real e no
+gate `visual-check` (0 pixels de diff nas baselines), overflow
+horizontal zero (scrollWidth = clientWidth). Refutações tentadas:
+config `Bash(*)` colada e auditada na demo (laudo reage, nada executa);
+grep de `eval`/`Function`/`child_process`/`spawn`/`innerHTML` em
+`src/`+`bin/` sem caminho de execução; suíte completa local 26/26.
+AUD-06: sem servidor/contas — superfície é parser local + CLI somente
+leitura (limites e recusa de `__proto__` já testados). AUD-07: mesmo
+núcleo CLI/demo. AUD-08: elos de `docs/ARSENAL-2026-12-18.md`
+conferidos contra o código. Vereditos AUD-01..09: PASSA (todos),
+nenhum defeito encontrado nesta passada; este registro é a única
+mudança do commit.
