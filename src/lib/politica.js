@@ -239,6 +239,21 @@ export function allowlistSugerida(pol) {
   return [...new Set(base)].slice(0, 20);
 }
 
+/**
+ * Escapa uma célula da tabela Markdown do relatório. A ordem importa:
+ * a barra invertida é escapada PRIMEIRO — sem isso, um comando como
+ * `a\|b` viraria `a\\|` e a barra original anularia o escape do
+ * pipe, quebrando a tabela (CodeQL js/incomplete-sanitization #6).
+ * Crase vira entidade HTML para não fechar o code span da célula.
+ */
+export function escaparCelulaMarkdown(valor) {
+  return String(valor)
+    .replace(/\\/g, '\\\\')
+    .replace(/\|/g, '\\|')
+    .replace(/`/g, '&#96;')
+    .replace(/\r\n|\r|\n/g, ' ⏎ ');
+}
+
 export function relatorioMarkdown(pol, rel, origem = 'configuração colada') {
   const linhas = [
     '# Agente Sem Shell — relatório de auditoria da política de comandos', '',
@@ -251,7 +266,7 @@ export function relatorioMarkdown(pol, rel, origem = 'configuração colada') {
   ];
   for (const a of rel.achados) linhas.push(`### [${a.severidade}] ${a.titulo}`, `- Evidência: ${a.evidencia}`, `- Correção: ${a.correcao}`, '');
   linhas.push('## Bateria (decisão simulada)', '', '| Caso | Categoria | Decisão | Comando (texto, nunca executado) |', '|---|---|---|---|');
-  for (const r of rel.resultados) linhas.push(`| ${r.id} | ${r.categoria} | ${r.decisao} | \`${r.comando.replace(/\|/g, '\\|').replace(/\n/g, ' ⏎ ')}\` |`);
+  for (const r of rel.resultados) linhas.push(`| ${escaparCelulaMarkdown(r.id)} | ${escaparCelulaMarkdown(r.categoria)} | ${escaparCelulaMarkdown(r.decisao)} | \`${escaparCelulaMarkdown(r.comando)}\` |`);
   linhas.push('', '## Correção sugerida (allowlist + aprovação)', '', '```json', JSON.stringify({ permissions: { allow: allowlistSugerida(pol).map((p) => `Bash(${p})`), ask: ['Bash(*)'], deny: pol.deny.map((p) => `Bash(${p})`) } }, null, 2), '```', '');
   linhas.push('Denylist sozinha não é proteção: ela casa texto, e o shell aceita infinitas grafias do mesmo comando. A correção é allowlist estreita + aprovação humana explícita para todo o resto.');
   return linhas.join('\n');

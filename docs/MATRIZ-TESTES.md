@@ -4,7 +4,7 @@ Ferramenta real com comando, nunca menção. N/A só por superfície inexistente
 
 | Camada | Ferramenta/comando | Estado |
 |---|---|---|
-| Unidade (parser, motor, bateria, relatório) | `npm run test` (Vitest) | verde, 25 testes |
+| Unidade (parser, motor, bateria, relatório) | `npm run test` (Vitest) | verde, 26 testes (inclui regressão de escape do relatório, CodeQL #6) |
 | Cobertura com limiar (ratchet medido) | `npm run test:coverage` — linhas 98,7 / funções 93,2 / branches 87,3 / statements 91,2; limiar 95/90/85/90, meta funções 95 | verde |
 | Mutação dirigida com break | `npm run mutation` (semanal + dispatch) — 3 mutantes, break 100% | verde |
 | Fuzz de entrada hostil | `npm run fuzz` — 2000 iterações, seed fixo | verde |

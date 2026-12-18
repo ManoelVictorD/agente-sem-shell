@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   auditar, allowlistSugerida, casaPadrao, classificar, codigoSaida,
-  decidir, lerConfiguracao, padraoDaRegra, relatorioMarkdown, CASOS, BATERIA,
+  decidir, lerConfiguracao, padraoDaRegra, relatorioMarkdown, escaparCelulaMarkdown, CASOS, BATERIA,
 } from '../src/lib/politica.js';
 
 const ler = (fonte) => {
@@ -132,6 +132,17 @@ describe('auditoria e bateria adversarial', () => {
     expect(md).toMatch(/allowlist \+ aprovação/);
     expect(allowlistSugerida(pol)).toEqual(['git *', 'npm *']);
     expect(allowlistSugerida(ler('{"permissions":{"allow":["Bash(*)"]}}'))).toContain('git status');
+  });
+  it('relatório escapa barra invertida antes do pipe (regressão CodeQL #6)', () => {
+    // Sem escapar a barra primeiro, `a\|b` viraria `a\\|` no Markdown
+    // e a barra original anularia o escape do pipe, quebrando a tabela.
+    expect(escaparCelulaMarkdown('a\\|b')).toBe('a\\\\\\|b');
+    expect(escaparCelulaMarkdown('x|y\\z `w`\nv')).toBe('x\\|y\\\\z &#96;w&#96; ⏎ v');
+    const pol = ler(DENYLIST);
+    const rel = auditar(pol);
+    rel.resultados = [{ id: 'caso|x', categoria: 'teste', decisao: 'negado', comando: 'echo a\\|b' }];
+    const md = relatorioMarkdown(pol, rel);
+    expect(md).toContain('| caso\\|x | teste | negado | `echo a\\\\\\|b` |');
   });
   it('exemplos versionados produzem os vereditos documentados', () => {
     const lerEx = (n) => ler(readFileSync(new URL(`../examples/${n}`, import.meta.url), 'utf8'));

@@ -11,7 +11,7 @@ na mesma passada até PASSA.
 | AUD-03 UX/navegação | PASSA | Tarefa principal (colar → auditar → corrigir → baixar) executada nos 3 viewports e no console-check; exemplos de um clique |
 | AUD-04 Acessibilidade/performance | PASSA | Axe 0 critical/serious nos 3 viewports; foco visível, alvos ≥44px, cor nunca sozinha; budget de bytes verde |
 | AUD-05 Front-end | PASSA | Estado único de relatório, render só textContent, console zero provado, UI sem monolito |
-| AUD-06 Back-end | N/A superfície | Sem servidor/contas/banco; CLI local somente leitura, sem caminho de execução (guarda em teste) |
+| AUD-06 Back-end/API/dados/segurança | PASSA | Re-QA 18/12/2026 (auditoria recorrente): sem servidor/contas/banco — superfície de dados real é exemplos versionados + bateria + CLI local somente leitura; parser com limites 1 MB/500 regras/profundidade 30 e recusa `__proto__`, segredo de MCP só pelo nome (valor nunca sai, teste), nenhum caminho de execução (fuzz 2000 iterações sem execução, `npm run fuzz`), relatório Markdown com escape completo barra-antes-do-pipe corrigido do alerta CodeQL #6 com regressão em `tests/politica.test.js`; suíte adversária `npm test` 26/26 verde nesta passada |
 | AUD-07 Full-stack | PASSA | Mesmo núcleo puro na CLI e na demo; exemplos versionados com veredito idêntico nos dois |
 | AUD-08 Arsenal/referências | PASSA | Tabela referência→decisão→evidência em `docs/ARSENAL-2026-12-18.md` |
 | AUD-09 Cético independente | PASSA | Tentativas de desprovar em `docs/TESTE-ADVERSARIO.md`: payload vira texto, aberta nunca protegida, segredo não sai, bateria é texto inerte |
