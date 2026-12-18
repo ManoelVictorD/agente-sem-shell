@@ -45,3 +45,13 @@ núcleo CLI/demo. AUD-08: elos de `docs/ARSENAL-2026-12-18.md`
 conferidos contra o código. Vereditos AUD-01..09: PASSA (todos),
 nenhum defeito encontrado nesta passada; este registro é a única
 mudança do commit.
+
+## Revisão visual — baselines atualizadas (ESP-11, 18/12/2026)
+
+A bateria ganhou 4 casos de indireção (total 34) e a página cresceu
+(desktop 1440×6450 → 1440×7021; tablet/mobile idem): gate visual
+reprovou por tamanho, como desenhado. Capturas novas revisadas
+visualmente (topo desktop conferido: hierarquia, cards e laudo sem
+sobreposição/corte, total "de 34" correto; axe 0 critical/serious nos
+3 viewports, overflow zero, console zero) e baselines atualizadas nos
+3 viewports nesta mesma passada.
