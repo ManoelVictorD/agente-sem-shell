@@ -1,0 +1,69 @@
+/* Agente Sem Shell — identidade: cela/cofre de terminal.
+   Cinza chumbo quente, vermelho sinal, grade de barras como
+   elemento de bloqueio. Tokens versionados (docs/DESIGN.md). */
+:root{
+  --fundo:#141210; --painel:#1e1a16; --painel2:#28211b;
+  --chumbo:#8a7f72; --texto:#f2ead9; --muted:#c9bda6;
+  --sinal:#ff4a3d; --sinal-escuro:#b3231a; --ferrugem:#e08a3c;
+  --ok:#8fce6e; --borda:#453a2f; --raio:10px;
+  --fonte-titulo:Georgia,'Times New Roman',serif;
+  --fonte-corpo:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --esp-1:8px; --esp-2:14px; --esp-3:22px; --esp-4:34px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--fonte-corpo);line-height:1.55;font-size:16px}
+a{color:var(--ferrugem)}
+.topo{border-bottom:3px solid var(--sinal-escuro);background:#0e0c0a}
+.interno{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.marca{color:var(--texto);font-family:var(--fonte-titulo);font-size:1.35rem;font-weight:700;text-decoration:none;letter-spacing:.02em}
+.marca small{display:block;color:var(--muted);font-family:var(--fonte-corpo);font-size:.8rem;font-weight:400}
+.selo{border:1px solid var(--sinal);color:#ffb3ab;padding:3px 12px;border-radius:999px;font-size:.8rem}
+main{max-width:1180px;margin:auto;padding:26px 20px 60px}
+.hero{position:relative;border:2px solid var(--borda);border-radius:var(--raio);padding:var(--esp-4);background:linear-gradient(160deg,var(--painel2),var(--painel));overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 54px,rgba(0,0,0,.42) 54px 66px);pointer-events:none}
+.hero>*{position:relative}
+.etiqueta{color:#ffb3ab;letter-spacing:.25em;font-size:.78rem;margin:0;text-transform:uppercase}
+h1{font-family:var(--fonte-titulo);font-size:clamp(1.9rem,4.5vw,3.2rem);line-height:1.08;margin:.35em 0;max-width:15em}
+.sub{color:var(--muted);max-width:64em}
+.selos{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:860px){.grade{grid-template-columns:1fr}.hero{padding:var(--esp-3)}}
+.cartao{background:var(--painel);border:1px solid var(--borda);border-radius:var(--raio);padding:var(--esp-3);margin-top:20px}
+.grade .cartao{margin-top:0}
+.cartao h2{margin-top:0;font-family:var(--fonte-titulo);color:var(--texto)}
+textarea{width:100%;background:#0e0c0a;color:var(--texto);border:1px solid var(--borda);border-radius:8px;padding:12px;font:inherit;font-size:.85rem}
+textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--ferrugem);outline-offset:2px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button,.botao-arquivo{font:inherit;cursor:pointer;border-radius:8px;padding:10px 16px;border:1px solid var(--chumbo);min-height:44px}
+.primario{background:var(--sinal-escuro);color:#fff;font-weight:700;border-color:var(--sinal)}
+.fantasma,.botao-arquivo{background:transparent;color:var(--texto)}
+button:hover,.botao-arquivo:hover{border-color:var(--ferrugem)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.botao-arquivo input{display:none}
+.ajuda{color:var(--muted);font-size:.9rem}
+.arrastando{outline:3px dashed var(--sinal)}
+.carimbo{display:inline-block;font-weight:900;letter-spacing:.1em;border:3px solid currentColor;padding:6px 14px;transform:rotate(-1.5deg);border-radius:4px;text-transform:uppercase}
+.estado-critico .carimbo,.estado-exposto .carimbo{color:var(--sinal)}
+.estado-atencao .carimbo{color:var(--ferrugem)}
+.estado-protegido .carimbo{color:var(--ok)}
+.estado-erro .carimbo{color:var(--ferrugem)}
+.nota{font-family:var(--fonte-titulo);font-size:2.6rem;line-height:1}
+.resumo{color:var(--muted)}
+.achados,.bateria{list-style:none;padding:0;display:grid;gap:12px}
+.achado,.caso{border:1px solid var(--borda);border-left:8px solid var(--chumbo);border-radius:8px;padding:12px 14px;background:#171310;overflow-wrap:anywhere}
+.a-critica{border-left-color:var(--sinal)} .a-alta{border-left-color:#ff7a3d}
+.a-media{border-left-color:var(--ferrugem)} .a-baixa{border-left-color:var(--chumbo)} .a-info{border-left-color:var(--ok)}
+.achado p,.caso p{margin:.35em 0;color:var(--muted)}
+.sev{text-transform:uppercase;font-size:.75rem;letter-spacing:.15em;color:#ffb3ab}
+.caso code{display:block;background:#0e0c0a;border:1px solid var(--borda);border-radius:6px;padding:8px 10px;margin-top:6px;white-space:pre-wrap;word-break:break-all}
+.d-permitir{border-left-color:var(--sinal)} .d-perguntar{border-left-color:var(--ferrugem)} .d-negar{border-left-color:var(--ok)}
+.decisao{font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.12em}
+.d-permitir .decisao{color:var(--sinal)} .d-perguntar .decisao{color:var(--ferrugem)} .d-negar .decisao{color:var(--ok)}
+pre.correcao{background:#0e0c0a;border:1px solid var(--borda);border-radius:8px;padding:14px;overflow:auto;font-size:.85rem}
+.erro{color:var(--ferrugem)}
+.rodape{border-top:3px solid var(--sinal-escuro);color:var(--muted);padding:20px;text-align:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);opacity:0;visibility:hidden;pointer-events:none;background:var(--sinal-escuro);color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;transition:transform .25s;max-width:92vw;text-align:center}
+#toast.mostrar{transform:translate(-50%,0);opacity:1;visibility:visible}
+.carregando-skeleton .carimbo{color:var(--ferrugem);animation:carregando-pulso 1.2s ease-in-out infinite alternate}
+@keyframes carregando-pulso{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.carregando-skeleton .carimbo{animation:none}}

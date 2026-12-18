@@ -1,0 +1,41 @@
+{
+  "description": "Auditoria local da política de comandos de agentes de codificação: classifica allowlist/denylist/aprovação, testa a decisão com bateria adversarial sem executar comando algum e entrega achados e correção em pt-BR, com código de saída para CI.",
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
+    "axe-core": "4.14.1",
+    "jsdom": "^27.4.0",
+    "pixelmatch": "8.0.0",
+    "playwright-core": "^1.55.0",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "name": "agente-sem-shell",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "console-check": "node scripts/console-check.mjs",
+    "dev": "vite",
+    "fuzz": "node scripts/fuzz.mjs",
+    "lint": "node --check src/main.js && node --check src/lib/politica.js && node --check src/lib/bateria.js && node --check bin/agente-sem-shell.mjs && node --check scripts/console-check.mjs && node --check scripts/fuzz.mjs && node --check scripts/zap-check.mjs && node --check scripts/serve.mjs && node --check scripts/visual-check.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "mutation": "node scripts/mutation-check.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "visual-check": "node scripts/visual-check.mjs",
+    "axe-check": "node scripts/visual-check.mjs --so-axe",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "bin": {
+    "agente-sem-shell": "bin/agente-sem-shell.mjs"
+  }
+}

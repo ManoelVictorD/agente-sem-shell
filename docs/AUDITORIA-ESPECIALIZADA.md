@@ -1,0 +1,24 @@
+# Auditoria especializada — AUD-01 a AUD-09
+
+Vereditos de nascimento (18/12/2026), amarrados ao HEAD publicado;
+push novo invalida o veredito afetado e exige re-QA. Reprovar corrige
+na mesma passada até PASSA.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Cela/cofre de terminal (chumbo quente, vermelho sinal, grade de barras, carimbo) — diferente da identidade do lote anterior e sem paleta Armadaine; tokens + `docs/DESIGN.md`; teste de personalidade |
+| AUD-02 Layout visual | PASSA | Screenshots 1440×900/768×1024/390×844 olhados: zero sobreposição/corte/overflow; baselines versionadas |
+| AUD-03 UX/navegação | PASSA | Tarefa principal (colar → auditar → corrigir → baixar) executada nos 3 viewports e no console-check; exemplos de um clique |
+| AUD-04 Acessibilidade/performance | PASSA | Axe 0 critical/serious nos 3 viewports; foco visível, alvos ≥44px, cor nunca sozinha; budget de bytes verde |
+| AUD-05 Front-end | PASSA | Estado único de relatório, render só textContent, console zero provado, UI sem monolito |
+| AUD-06 Back-end | N/A superfície | Sem servidor/contas/banco; CLI local somente leitura, sem caminho de execução (guarda em teste) |
+| AUD-07 Full-stack | PASSA | Mesmo núcleo puro na CLI e na demo; exemplos versionados com veredito idêntico nos dois |
+| AUD-08 Arsenal/referências | PASSA | Tabela referência→decisão→evidência em `docs/ARSENAL-2026-12-18.md` |
+| AUD-09 Cético independente | PASSA | Tentativas de desprovar em `docs/TESTE-ADVERSARIO.md`: payload vira texto, aberta nunca protegida, segredo não sai, bateria é texto inerte |
+
+## Matriz de cobertura das auditorias (A108)
+Contemplado: baseline A1–A110 conforme superfície (N/A só sem superfície:
+back-end, banco, container, ML, domínio próprio). Não contemplado: nenhum
+item aplicável. Inserido agora: bateria adversarial como dado versionado
+com frescor; guarda anti-execução em teste. Cadeia referência→decisão→
+evidência no documento de arsenal.

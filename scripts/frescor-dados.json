@@ -1,0 +1,14 @@
+{
+  "itens": [
+    {
+      "nome": "bateria-adversarial",
+      "fonte": "CVE-2026-150232 (context-mode < 2.0.0, 15/12/2026) + técnicas de evasão em src/lib/bateria.js",
+      "atualizado_em": "2026-12-18",
+      "validadeDias": 30,
+      "contemEm": {
+        "arquivo": "src/lib/bateria.js",
+        "trecho": "atualizadoEm: '2026-12-18'"
+      }
+    }
+  ]
+}

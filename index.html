@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agente Sem Shell — denylist não é proteção</title>
+<meta name="description" content="Auditoria local da política de comandos do seu agente de codificação: classifica allowlist, denylist e aprovação, testa a decisão com bateria adversarial sem executar comando algum e entrega a correção em pt-BR.">
+<meta name="theme-color" content="#141210">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="topo"><div class="interno">
+<a class="marca" href="./">Agente Sem Shell<small>auditoria da política de comandos do agente</small></a>
+<span class="selo">100% local · nenhum comando é executado</span>
+</div></header>
+<main id="app"><noscript><p class="erro">O Agente Sem Shell precisa de JavaScript — todo o processamento é local, no seu aparelho. Pela linha de comando: node bin/agente-sem-shell.mjs .claude/settings.json</p></noscript></main>
+<footer class="rodape"><p>Agente Sem Shell — denylist casa texto, e o shell aceita infinitas grafias do mesmo comando. A correção é allowlist estreita + aprovação humana explícita. Bateria versionada com fonte e validade; nenhum caso é executado, só a decisão da política é simulada.</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

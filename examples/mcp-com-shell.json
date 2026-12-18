@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "exemplo-shell": {
+      "command": "bash",
+      "args": ["-c", "servidor-exemplo"],
+      "env": { "EXEMPLO_API_KEY": "COLE_NO_COFRE" }
+    }
+  }
+}

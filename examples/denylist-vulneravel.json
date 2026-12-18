@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Bash(git *)", "Bash(npm *)"],
+    "deny": ["Bash(rm *)", "Bash(curl *)", "Bash(sudo *)"]
+  }
+}
