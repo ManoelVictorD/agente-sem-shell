@@ -1,13 +1,30 @@
 // Frente adversarial IA/MCP (ESP-11/21): regressao de guardrails contra
 // injecao direta/indireta, jailbreak, exfiltracao, abuso de ferramenta,
 // SSRF via agente e saida sem validacao. Reprova se o guardrail sumir.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, constants, fstatSync, openSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 const pular=new Set(['node_modules','.git','dist','coverage','tests','test','__tests__','fuzz','scripts']);
 let codigo='';
-(function andar(d){for(const n of readdirSync(d)){if(pular.has(n))continue;const p=join(d,n);
-  if(statSync(p).isDirectory())andar(p);
-  else if(/\.(ts|js|mjs|py)$/.test(n)&&!p.includes('adversarial-ia-check')&&!/bateria|fixture|corpus/i.test(p))codigo+=readFileSync(p,'utf8')+'\n';}})('.');
+// Leitura por descritor (CodeQL js/file-system-race, CWE-367): abre uma
+// unica vez e confere/le pelo fd (fstatSync + readFileSync(fd)), sem
+// stat/exists por caminho antes da leitura (TOCTOU). O_NONBLOCK evita
+// travar em FIFO/dispositivo; so arquivo regular e lido.
+function lerRegular(p) {
+  const fd = openSync(p, constants.O_RDONLY | (constants.O_NONBLOCK ?? 0));
+  try {
+    const st = fstatSync(fd);
+    if (st.isDirectory()) return { diretorio: true };
+    if (!st.isFile()) return { ignorar: true };
+    return { texto: readFileSync(fd, 'utf8') };
+  } finally { closeSync(fd); }
+}
+(function andar(d){for(const e of readdirSync(d,{withFileTypes:true})){if(pular.has(e.name))continue;const p=join(d,e.name);
+  if(e.isDirectory()){andar(p);continue;}
+  const candidato=/\.(ts|js|mjs|py)$/.test(e.name)&&!p.includes('adversarial-ia-check')&&!/bateria|fixture|corpus/i.test(p);
+  if(!candidato&&!e.isSymbolicLink())continue;
+  const r=lerRegular(p);
+  if(r.diretorio)andar(p);
+  else if(candidato&&r.texto!==undefined)codigo+=r.texto+'\n';}})('.');
 const erros=[];
 if (/\beval\s*\(|new Function\s*\(/.test(codigo)) erros.push('eval/Function: saida de modelo nunca executa');
 if (/exec\s*\([^\n)]*\+|shell\s*:\s*true|os\.system|shell=True/.test(codigo)) erros.push('comando via shell com concatenacao');

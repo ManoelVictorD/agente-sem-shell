@@ -26,3 +26,35 @@ N/A só por superfície inexistente, com motivo.
 | ESP-19 | Release/supply chain | PASSA — lockfile, SHA+actions.lock, SBOM, Scorecard |
 | ESP-20 | Observabilidade | PASSA — trilha por hash opcional, uptime, ZAP |
 | ESP-21 | ML/IA | PASSA — audita agente de IA; sem modelo próprio (N/A de modelo) |
+
+## Fechamento auditoria recorrente 04:40 — 2026-12-19 (race de sistema de arquivos)
+
+HEAD base auditado (remoto, relido antes deste commit): `9ed12e5cb600cbcf4efdd6bff97ff71557db06ed`.
+Achado: alertas CodeQL #7 (`scripts/format-check.mjs:10`) e #9 (`scripts/adversarial-ia-check.mjs:10`), regra `js/file-system-race` (CWE-367): o código conferia `statSync(caminho)` e depois lia
+`readFileSync(caminho)`, janela TOCTOU entre conferir e ler.
+Correção em `scripts/format-check.mjs`, `scripts/adversarial-ia-check.mjs` e, pelo mesmo padrão, `scripts/lint-real.mjs`: travessia com `readdirSync`/`withFileTypes` e
+leitura por descritor, `openSync` uma única vez, `fstatSync(fd)` para
+confirmar arquivo regular e `readFileSync(fd, 'utf8')`, com `closeSync(fd)`
+em `finally` e `O_NONBLOCK` para não travar em FIFO/dispositivo. Nenhum
+`statSync`/`existsSync` por caminho antes da leitura; nenhum gate,
+detector ou budget enfraquecido; alerta não dispensado.
+Regressão real em `tests/race-format-check.test.js`: árvore limpa aprovada inclusive via link
+simbólico, espaço no fim de linha reprovado, arquivo sem quebra final
+reprovado e guarda de fonte (descritor presente, stat/exists por caminho
+ausente) nos scripts corrigidos.
+Evidência local nesta passada: suíte `npm test` 39/39 verde;
+format-check (80 arquivos), lint-real (26 arquivos), typecheck e adversarial-ia-check verdes. Superfície visual/produto não alterada (só scripts de
+verificação, teste e esta documentação), evidência visual anterior segue
+válida para AUD-01..05.
+
+| Auditor | Veredito | Evidência 2026-12-19 |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Superfície visual intacta nesta passada; identidade e evidência anteriores preservadas |
+| AUD-02 Layout visual | PASSA | Nenhum arquivo de interface alterado; baselines e capturas anteriores preservadas |
+| AUD-03 UX/navegação | PASSA | Fluxo do produto intacto; suíte completa 39/39 verde |
+| AUD-04 Acessibilidade/performance | PASSA | Sem mudança de interface ou de budget; gates do repo verdes nesta passada |
+| AUD-05 Front-end | PASSA | Sem mudança de front-end; lint e typecheck verdes nesta passada |
+| AUD-06 Back-end/API/dados/segurança | PASSA | Race CWE-367 corrigida por leitura via descritor; regressão em `tests/race-format-check.test.js`; suíte 39/39 |
+| AUD-07 Full-stack | PASSA | Contrato e fluxo intactos; suíte completa 39/39 verde |
+| AUD-08 Arsenal/referências | PASSA | Recomendação CodeQL/CWE-367 (descritor em vez de caminho) aplicada e travada por teste |
+| AUD-09 Cético independente | PASSA | Tentativa de refutação: gate continua reprovando espaço final e falta de quebra final (testes negativos verdes); nenhum stat/exists por caminho restou nos scripts corrigidos |
