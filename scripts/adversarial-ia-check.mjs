@@ -1,13 +1,15 @@
 // Frente adversarial IA/MCP (ESP-11/21): regressao de guardrails contra
 // injecao direta/indireta, jailbreak, exfiltracao, abuso de ferramenta,
 // SSRF via agente e saida sem validacao. Reprova se o guardrail sumir.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, fstatSync, openSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 const pular=new Set(['node_modules','.git','dist','coverage','tests','test','__tests__','fuzz','scripts']);
 let codigo='';
 (function andar(d){for(const n of readdirSync(d)){if(pular.has(n))continue;const p=join(d,n);
-  if(statSync(p).isDirectory())andar(p);
-  else if(/\.(ts|js|mjs|py)$/.test(n)&&!p.includes('adversarial-ia-check')&&!/bateria|fixture|corpus/i.test(p))codigo+=readFileSync(p,'utf8')+'\n';}})('.');
+  const fd=openSync(p,'r');
+  try{if(fstatSync(fd).isDirectory())andar(p);
+  else if(/\.(ts|js|mjs|py)$/.test(n)&&!p.includes('adversarial-ia-check')&&!/bateria|fixture|corpus/i.test(p))codigo+=readFileSync(fd,'utf8')+'\n';}
+  finally{closeSync(fd);}}})('.');
 const erros=[];
 if (/\beval\s*\(|new Function\s*\(/.test(codigo)) erros.push('eval/Function: saida de modelo nunca executa');
 if (/exec\s*\([^\n)]*\+|shell\s*:\s*true|os\.system|shell=True/.test(codigo)) erros.push('comando via shell com concatenacao');
