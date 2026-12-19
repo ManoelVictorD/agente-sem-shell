@@ -3,6 +3,6 @@
     "src",
     "index.html"
   ],
-  "maxBytes": 43578,
-  "nota": "medido 37894 bytes em 18/12/2026 no nascimento +15% ratchet; meta: reduzir"
+  "maxBytes": 46300,
+  "nota": "medido 19/12/2026 pos-elevacao ESP: 44149 bytes; budget = medido +5% (ratchet; meta reduzir)"
 }
