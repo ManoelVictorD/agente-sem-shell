@@ -43,7 +43,7 @@ comando tem uma lista, não uma muralha.
   outro nome. Argumento fixo sem curinga é comando revisado e não dispara.
 - Valores de segredo nunca são lidos nem exibidos — só nomes de variáveis.
 
-## Uso
+## Como usar
 
 Demonstração no navegador (dados fictícios, tudo local):
 https://manoelvictord.github.io/agente-sem-shell/
