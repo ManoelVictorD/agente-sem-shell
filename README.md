@@ -6,6 +6,10 @@ aberta ou mista), testa a decisão dela contra uma bateria adversarial de
 contornos e entrega achados, severidade, evidência e a correção em pt-BR —
 **sem executar comando algum**. Só a decisão da política é simulada.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baselines/desktop-1440x900.png)
+
 ## A dor
 
 Em 15/12/2026 foi publicado o **CVE-2026-150232** (context-mode antes de
