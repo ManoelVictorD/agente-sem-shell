@@ -161,6 +161,11 @@ function montar() {
 
 montar();
 
+// Atalho do manifest (ESP-07 A125): rola ate a secao pedida no hash.
+if (location.hash.length > 1) {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
