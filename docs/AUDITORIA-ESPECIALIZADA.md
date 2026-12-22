@@ -87,3 +87,36 @@ válida para AUD-01..05.
 | AUD-07 Full-stack | PASSA | Contrato e fluxo intactos; suíte completa 39/39 verde |
 | AUD-08 Arsenal/referências | PASSA | Recomendação CodeQL/CWE-367 (descritor em vez de caminho) aplicada e travada por teste |
 | AUD-09 Cético independente | PASSA | Tentativa de refutação: gate continua reprovando espaço final e falta de quebra final (testes negativos verdes); nenhum stat/exists por caminho restou nos scripts corrigidos |
+
+## AUD-04 — CLS do estado inicial corrigido — 2026-12-22
+
+Auditoria especializada de 2026-12-22 05:30 (-03), AUD-04 reprovou por
+CLS acima de 0,1 servindo o snapshot local: 0,139 em 1440px e 0,170 em
+768px, fonte `FOOTER.rodape`. Causa diagnosticada: o `index.html`
+nascia com `<main id="app">` vazio e todo o estado inicial (hero,
+entrada e laudo) era montado pelo JS depois da primeira pintura,
+empurrando o rodapé já pintado.
+
+Correção na mesma passada: estado inicial pré-renderizado no
+`index.html` (hero, configuração de exemplo e laudo completo da
+bateria) e `src/main.js` adotando esse DOM pelos `data-acao`, sem
+remontar nem tocar no que já foi pintado; o caminho de construção
+segue como reserva para DOM vazio. Budget de bytes re-baselined com
+motivo medido em `scripts/perf-budget.json` (index.html gzip
+3.888 bytes). Regressão nomeada pelo erro em
+`tests/cls-estado-inicial.test.js`: trava o pré-render, a adoção e a
+sincronia do laudo com a bateria vigente (versão, nota, resumo,
+contagem de casos e achados).
+
+Evidência local servida (Chromium headless, snapshot sem
+interceptação), CLS antes → depois: 320px 0,383 → 0; 390px 0,325 → 0;
+768px 0,193 → 0; 1024px 0,167 → 0; 1440px 0,139 (auditoria) → 0;
+1920px 0,139 → 0. Overflow horizontal zero nas seis larguras, axe sem
+critical/serious, console zero servindo o `dist/` (o 404 de `sw.js`
+ao servir a fonte crua é artefato do método: o worker vive em
+`public/` e entra no build). Suíte `npm test` 45/45 verde, lint,
+typecheck, design-lint, perf-budget e format-check verdes.
+
+| Auditor | Veredito | Evidência 2026-12-22 |
+|---|---|---|
+| AUD-04 Acessibilidade/performance | PASSA | CLS 0 em 320/390/768/1024/1440/1920 após pré-render do estado inicial; overflowX 0; axe sem critical/serious; regressão em `tests/cls-estado-inicial.test.js` |

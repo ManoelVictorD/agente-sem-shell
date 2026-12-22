@@ -79,6 +79,35 @@ function renderizarResultado(destino, fonte) {
 }
 
 function montar() {
+  // AUD-04 (2026-12-22): o index.html já traz o estado inicial
+  // pré-renderizado (hero, entrada e laudo do exemplo padrão). Adotar
+  // esse DOM em vez de montá-lo após a primeira pintura elimina o
+  // deslocamento do rodapé (CLS 0,139/0,170 medido na auditoria).
+  // O caminho de construção abaixo segue como reserva para DOM vazio
+  // (testes e incorporações sem o HTML pré-renderizado).
+  const areaPronta = /** @type {HTMLTextAreaElement | null} */ (document.getElementById('config'));
+  if (areaPronta && document.getElementById('resultado')) {
+    const destino = document.getElementById('resultado');
+    const entrada = areaPronta.closest('section');
+    const botao = (acao) => app.querySelector(`[data-acao="${acao}"]`);
+    ligar({
+      area: areaPronta,
+      destino,
+      entrada,
+      btnAnalisar: botao('analisar'),
+      btnDenylist: botao('exemplo-denylist'),
+      btnSegura: botao('exemplo-allowlist'),
+      btnMcp: botao('exemplo-mcp'),
+      inputArquivo: entrada.querySelector('input[type="file"]'),
+      btnMd: botao('baixar-md'),
+      btnJson: botao('baixar-json'),
+    });
+    // Sem tocar no DOM já pintado: só prepara o relatório para download.
+    const { politica, erro } = lerConfiguracao(areaPronta.value);
+    if (!erro) { ultimaPolitica = politica; ultimoRelatorio = auditar(politica); }
+    return;
+  }
+
   const hero = el('section', 'hero');
   hero.append(el('p', 'etiqueta', 'Cela de terminal · auditoria local'));
   hero.append(el('h1', '', 'Denylist não é proteção. Seu agente sabe disso?'));
@@ -125,6 +154,11 @@ function montar() {
   grade.append(entrada, resultado);
   app.append(grade);
 
+  ligar({ area, destino, entrada, btnAnalisar, btnDenylist, btnSegura, btnMcp, inputArquivo, btnMd, btnJson });
+  renderizarResultado(destino, area.value);
+}
+
+function ligar({ area, destino, entrada, btnAnalisar, btnDenylist, btnSegura, btnMcp, inputArquivo, btnMd, btnJson }) {
   const analisar = () => {
     destino.replaceChildren(el('div', 'carregando-skeleton', ''));
     destino.firstChild.append(el('span', 'carimbo', 'AUDITANDO…'));
@@ -155,8 +189,6 @@ function montar() {
     if (!ultimoRelatorio) { toast('Audite uma configuração primeiro.'); return; }
     baixar('agente-sem-shell-relatorio.json', JSON.stringify(ultimoRelatorio, null, 2), 'application/json');
   });
-
-  renderizarResultado(destino, area.value);
 }
 
 montar();

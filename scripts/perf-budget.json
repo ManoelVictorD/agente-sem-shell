@@ -3,6 +3,6 @@
     "src",
     "index.html"
   ],
-  "maxBytes": 46300,
-  "nota": "medido 19/12/2026 pos-elevacao ESP: 44149 bytes; budget = medido +5% (ratchet; meta reduzir)"
+  "maxBytes": 59127,
+  "nota": "re-baseline 22/12/2026 (AUD-04): estado inicial pré-renderizado no index.html para zerar o CLS do rodapé (0,139/0,170); medido 56311 bytes crus, index.html gzip 3888 bytes; budget = medido +5% (ratchet; meta reduzir)"
 }
