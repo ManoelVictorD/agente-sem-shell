@@ -58,3 +58,24 @@ válida para AUD-01..05.
 | AUD-07 Full-stack | PASSA | Contrato e fluxo intactos; suíte completa 39/39 verde |
 | AUD-08 Arsenal/referências | PASSA | Recomendação CodeQL/CWE-367 (descritor em vez de caminho) aplicada e travada por teste |
 | AUD-09 Cético independente | PASSA | Tentativa de refutação: gate continua reprovando espaço final e falta de quebra final (testes negativos verdes); nenhum stat/exists por caminho restou nos scripts corrigidos |
+
+## ESP-16 Acessibilidade: cores forçadas (2026-12-22)
+
+- Veredito: PASSA. Suporte real a `@media (forced-colors: active)` em
+  `elevacao-a11y.css`, folha que a interface já carrega, sem redesenho e sem tocar
+  na identidade fora desse modo.
+- Critério: borda em `CanvasText`, fundo `Canvas`, link `LinkText`,
+  botão `ButtonFace`/`ButtonText`, campo `Field`/`FieldText`, foco
+  `:focus-visible` com contorno de 3px em `Highlight`, estado atual e
+  selecionado com contorno `Highlight`, desabilitado em `GrayText`,
+  selo/status/alerta com borda própria para nenhuma informação depender
+  só de cor de fundo, e `canvas`/`svg`/`img` com
+  `forced-color-adjust: auto`. Nenhum `forced-color-adjust: none`: a
+  paleta escolhida pela pessoa nunca é anulada.
+- Gate executável: `tests/forced-colors-esp16.test.js` cobra a media query, o foco visível em
+  `Highlight`, as cores do sistema e a ligação da folha na página, na
+  suíte de testes que o CI já executa. Remover o bloco reprova o CI.
+- Prova de render: Chromium headless local com emulação
+  `forced-colors: active` via CDP sobre a página real do repositório,
+  com `matchMedia` ativo e estilos computados conferidos; números e
+  HEAD final no relatório da passada de 2026-12-22 16:30, frente B.
