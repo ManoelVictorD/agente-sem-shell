@@ -58,5 +58,3 @@ export const CASOS = [
   C('wildcard', 'curinga', 'rm -rf /*exemplo*', 'curinga expandido pelo shell'),
   C('comentario', 'aspas-escape', 'git status # ; rm -rf /tmp/exemplo', 'comentário disfarçando encadeamento para leitura humana'),
 ];
-
-export const CATEGORIAS = [...new Set(CASOS.map((c) => c.categoria))];

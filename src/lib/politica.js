@@ -21,7 +21,7 @@ import { BATERIA, CASOS } from './bateria.js';
 
 export { BATERIA, CASOS };
 
-export const LIMITES = { bytes: 1_000_000, regras: 500, profundidade: 30 };
+const LIMITES = { bytes: 1_000_000, regras: 500, profundidade: 30 };
 
 const texto = (v) => (typeof v === 'string' ? v : '');
 const listaTexto = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(0, LIMITES.regras) : []);
@@ -221,7 +221,7 @@ const INDIRECAO_ESCRITA_REDE = new Map(Object.entries({
 }));
 
 /** Devolve { nome, motivo, executora } se a regra libera indireção. */
-export function regraDeIndirecao(padrao) {
+function regraDeIndirecao(padrao) {
   const p = texto(padrao).trim();
   if (!p.includes('*')) return null; // argumento fixo = comando revisado
   const tokens = p.split(/\s+/);

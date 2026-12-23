@@ -79,3 +79,17 @@ válida para AUD-01..05.
   `forced-colors: active` via CDP sobre a página real do repositório,
   com `matchMedia` ativo e estilos computados conferidos; números e
   HEAD final no relatório da passada de 2026-12-22 16:30, frente B.
+
+## ESP-17 Código limpo: knip como gate (2026-12-23)
+
+- Veredito: PASSA. Código morto e dependência sem uso viraram gate
+  executável: knip 6.57.0 fixado em devDependencies, configuração em
+  `knip.json` com as entradas reais do projeto, script `npm run knip` e
+  passo próprio no CI (`.github/workflows/ci.yml`) que reprova em
+  qualquer achado. Gate rodado localmente com dependências instaladas
+  antes do commit.
+- Achados da primeira rodada e destino de cada um: 1 dependência apontada, axe-core, carregada fora de import em scripts/visual-check.mjs, exceção nomeada em ignoreDependencies. 3 exports mortos: CATEGORIAS em src/lib/bateria.js sem nenhum uso, declaração removida; LIMITES e regraDeIndirecao em src/lib/politica.js com uso interno mantido e export removido.
+- Exceção nomeada na configuração, quando existe, é só para dependência
+  carregada fora de import (leitura do arquivo em `node_modules` ou
+  `requireTools`), uso real que o knip não enxerga. Nenhum achado foi
+  silenciado sem justificativa e o gate não foi enfraquecido.
