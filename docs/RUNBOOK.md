@@ -1,41 +1,50 @@
-# Runbook — agente-sem-shell
+# Operação do agente-sem-shell
 
-1. Alerta de uptime/CI vermelho: confirme ao vivo (demonstração e
-   console), nunca feche por silêncio.
-2. Quebra causada por mudança recente: rollback (docs/ROLLBACK.md).
-3. Falha de segurança: contenha, corrija com teste de regressão,
-   registre no CHANGELOG.
-4. Pós-incidente sem culpa: causa, impacto, correção e trava nova no
-   checklist — na mesma passada.
+Este serviço audita a política de comandos de um agente de codificação
+sem executar comando algum: ele classifica a política e simula a decisão
+contra contornos adversariais. Operar aqui é manter essa simulação fiel,
+porque um veredito frouxo libera shell com a credencial do dono.
 
-## Subida da demonstração
+## Como subir a demonstração
 
-Instalar com `npm ci`, gerar a bateria com `npm run build` e servir o
-resultado com `node scripts/serve.mjs 4173`. A política que decide cada
-comando mora em `src/lib/politica.js` e a bateria de casos em
-`src/lib/bateria.js`; mudança em qualquer um dos dois exige
-`npm run test` e `npm run check:frescor` verdes antes de publicar no
-Pages pelo workflow do repositório.
+Rode `npm ci` para travar as dependências do lockfile, depois
+`npm run build` e sirva o resultado com `node scripts/serve.mjs 4173`.
+A decisão mora em `src/lib/politica.js`; os casos que tentam furar a
+política ficam em `src/lib/bateria.js`. Tocou num dos dois, a publicação
+no Pages só sai com `npm run test` e `npm run check:frescor` verdes.
 
-## Saúde e sinais
+## Sinais de saúde
 
-Saúde aqui é a demonstração abrindo sem erro de console e a suíte
-verde: `npm run console-check` e `npm run test:coverage` são os sinais
-mínimos, somados ao alerta de uptime do Pages. Frescor vencido em
-`scripts/frescor-dados.json` reprova de propósito e pede reconferência
-da fonte, nunca só esticar a validade.
+Saúde, neste repo, é a página abrindo sem erro de console e a bateria
+reprovando o que deve reprovar. Os termômetros são
+`npm run console-check` e `npm run test:coverage`, mais o alerta de
+uptime do Pages. Quando o frescor de `scripts/frescor-dados.json`
+vence, o CI reprova de propósito: reconfira a fonte do caso citado
+antes de mexer na validade, nunca o contrário.
 
-## Diagnóstico de falha
+## Diagnóstico quando algo quebra
 
-CI vermelho: ler o job que falhou, reproduzir local com o mesmo
-comando do job e corrigir na mesma passada. Veredito errado da
-política: reproduzir o comando na bateria de `src/lib/bateria.js` como
-caso novo antes de mexer em `src/lib/politica.js`, para a correção
-nascer com teste que falhava.
+CI vermelho se lê pelo job que falhou, reproduzindo o mesmo comando
+na máquina local. Sintoma mais grave: um contorno que a política
+deveria barrar aparece como permitido. Nesse caso, o comando exato
+entra primeiro como caso novo em `src/lib/bateria.js`, falhando, e só
+então `src/lib/politica.js` muda, para a correção nascer com prova.
+Alerta de uptime sem queda confirmada não fecha incidente: abra a
+demonstração e olhe o console como visitante.
 
-## Escalação e papéis
+## Rollback
 
-Quem mantém é o dono do repositório. Dúvida e defeito comum vão para
-issue com o template; falha de segurança nunca em issue pública, segue
-o canal privado do SECURITY.md. Incidente relevante fechado ganha
-postmortem sem culpa com dono e prazo registrados no CHANGELOG.
+Quebra vinda de mudança recente volta pelo procedimento de
+`docs/ROLLBACK.md`: reverta o commit, republique o Pages e rode a
+bateria inteira no estado restaurado. Como nada aqui executa comando
+nem guarda dado de usuário, o retorno não toca estado externo. Causa,
+impacto e a trava nova entram no CHANGELOG na mesma passada.
+
+## Escalação e contato
+
+O mantenedor é o dono do repositório. Dúvida sobre classificação de
+política e defeito comum abrem issue com o template, trazendo o comando
+que gerou o veredito errado. Contorno novo que fura a política é falha
+de segurança: nada de issue pública, o relato vai pelo canal privado
+descrito no SECURITY.md. Incidente relevante, depois de fechado, ganha
+postmortem sem culpa, com dono e prazo, registrado no CHANGELOG.
