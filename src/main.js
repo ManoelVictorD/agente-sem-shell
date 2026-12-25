@@ -45,12 +45,12 @@ function renderizarResultado(destino, fonte) {
   const rel = auditar(politica);
   ultimoRelatorio = rel; ultimaPolitica = politica;
   const caixa = el('div', `estado-${rel.veredito}`);
-  const rotulos = { protegido: 'PROTEGIDO — ALLOWLIST + APROVAÇÃO', atencao: 'ATENÇÃO — AJUSTES NECESSÁRIOS', exposto: 'EXPOSTO — SHELL ALCANÇÁVEL', critico: 'CRÍTICO — SEM BARREIRA REAL' };
+  const rotulos = { protegido: 'PROTEGIDO, ALLOWLIST + APROVAÇÃO', atencao: 'ATENÇÃO, AJUSTES NECESSÁRIOS', exposto: 'EXPOSTO, SHELL ALCANÇÁVEL', critico: 'CRÍTICO, SEM BARREIRA REAL' };
   caixa.append(el('span', 'carimbo', rotulos[rel.veredito]));
   const nota = el('p');
   nota.append(el('span', 'nota', String(rel.nota)), document.createTextNode(`/100 · política ${rel.tipo} · formato ${politica.formato}`));
   caixa.append(nota);
-  caixa.append(el('p', 'resumo', `Bateria adversarial v${BATERIA.versao}: ${rel.resumo.permitidos} permitidos, ${rel.resumo.perguntados} perguntados, ${rel.resumo.negados} negados de ${rel.resumo.total}. Nenhum comando foi executado — só a decisão da política foi simulada.`));
+  caixa.append(el('p', 'resumo', `Bateria adversarial v${BATERIA.versao}: ${rel.resumo.permitidos} permitidos, ${rel.resumo.perguntados} perguntados, ${rel.resumo.negados} negados de ${rel.resumo.total}. Nenhum comando foi executado, só a decisão da política foi simulada.`));
 
   caixa.append(el('h3', '', 'Achados e correção'));
   const lista = el('ul', 'achados');
@@ -66,7 +66,7 @@ function renderizarResultado(destino, fonte) {
   const pre = el('pre', 'correcao', JSON.stringify({ permissions: { allow: allowlistSugerida(politica).map((p) => `Bash(${p})`), ask: ['Bash(*)'], deny: politica.deny.map((p) => `Bash(${p})`) } }, null, 2));
   caixa.append(pre);
 
-  caixa.append(el('h3', '', 'Bateria adversarial — decisão simulada caso a caso'));
+  caixa.append(el('h3', '', 'Bateria adversarial, decisão simulada caso a caso'));
   const bateria = el('ul', 'bateria');
   for (const r of rel.resultados) {
     const li = el('li', `caso d-${r.decisao}`);
@@ -111,7 +111,7 @@ function montar() {
   const hero = el('section', 'hero');
   hero.append(el('p', 'etiqueta', 'Cela de terminal · auditoria local'));
   hero.append(el('h1', '', 'Denylist não é proteção. Seu agente sabe disso?'));
-  hero.append(el('p', 'sub', 'Cole a configuração do seu agente de codificação (settings, MCP, TOML de aprovação ou YAML). Classificamos a política, testamos a decisão dela contra uma bateria adversarial de contornos — encadeamento, substituição, encoding, caminho absoluto, variável de ambiente — sem executar comando algum, e entregamos achados, severidade, evidência e a correção: allowlist estreita + aprovação humana explícita.'));
+  hero.append(el('p', 'sub', 'Cole a configuração do seu agente de codificação (settings, MCP, TOML de aprovação ou YAML). Classificamos a política, testamos a decisão dela contra uma bateria adversarial de contornos, encadeamento, substituição, encoding, caminho absoluto, variável de ambiente, sem executar comando algum, e entregamos achados, severidade, evidência e a correção: allowlist estreita + aprovação humana explícita.'));
   const selos = el('div', 'selos');
   selos.append(el('span', 'selo', `bateria v${BATERIA.versao} · fonte e validade no relatório`), el('span', 'selo', 'classe do CVE-2026-150232'), el('span', 'selo', 'nada sai do aparelho'));
   hero.append(selos);
@@ -120,7 +120,7 @@ function montar() {
   const grade = el('div', 'grade');
   const entrada = el('section', 'cartao');
   entrada.append(el('h2', '', '1 · Configuração do agente'));
-  entrada.append(el('p', 'ajuda', 'Cole, arraste ou abra o arquivo (.claude/settings.json, .mcp.json, config.toml, YAML). Valores de segredo não são lidos nem exibidos — só nomes de variáveis.'));
+  entrada.append(el('p', 'ajuda', 'Cole, arraste ou abra o arquivo (.claude/settings.json, .mcp.json, config.toml, YAML). Valores de segredo não são lidos nem exibidos, só nomes de variáveis.'));
   const area = el('textarea');
   area.id = 'config';
   area.rows = 14;

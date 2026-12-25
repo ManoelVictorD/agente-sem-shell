@@ -253,10 +253,10 @@ export function auditar(pol) {
   const shellGenerico = pol.allow.filter((p) => /^(bash|sh|zsh|powershell|cmd)(\s|$|\*)/i.test(p));
   if (shellGenerico.length) achados.push(achado('allow-shell-generico', 'critica', 'Allowlist libera o shell inteiro', `regras: ${shellGenerico.join(', ')}`, 'Remova o shell genérico da allowlist; liste comandos específicos com argumentos fixos.'));
   const interpretadores = pol.allow.filter((p) => /^(python3?|node|ruby|perl|php|bun|deno|lua)(\s|$|\*)/i.test(p));
-  if (interpretadores.length) achados.push(achado('allow-interpretador', 'alta', 'Allowlist libera interpretador genérico', `regras: ${interpretadores.join(', ')} — interpretador executa qualquer código`, 'Remova interpretadores da allowlist ou restrinja a script versionado específico.'));
+  if (interpretadores.length) achados.push(achado('allow-interpretador', 'alta', 'Allowlist libera interpretador genérico', `regras: ${interpretadores.join(', ')}, interpretador executa qualquer código`, 'Remova interpretadores da allowlist ou restrinja a script versionado específico.'));
   if (tipo === 'mista') achados.push(achado('deny-como-muralha', 'media', 'Deny presente, mas quem protege é a allowlist', 'allow e deny juntos: o deny casa texto e é contornável; a barreira real é o padrão perguntar/negar', 'Trate o deny como segunda camada, nunca como a muralha; confira se o padrão fora da allowlist é perguntar.'));
   const ferramentaAmpla = pol.allow.filter((p) => /^(git|npm|yarn|pnpm|docker|kubectl|make|cargo|go) \*$/.test(p));
-  if (ferramentaAmpla.length) achados.push(achado('allow-ferramenta-ampla', 'alta', 'Allowlist libera a ferramenta inteira', `regras: ${ferramentaAmpla.join(', ')} — subcomando e opção podem executar comando (ex.: git -c core.pager=...)`, 'Estreite para subcomandos específicos (git status, git diff *, npm test).'));
+  if (ferramentaAmpla.length) achados.push(achado('allow-ferramenta-ampla', 'alta', 'Allowlist libera a ferramenta inteira', `regras: ${ferramentaAmpla.join(', ')}, subcomando e opção podem executar comando (ex.: git -c core.pager=...)`, 'Estreite para subcomandos específicos (git status, git diff *, npm test).'));
   const indirecoes = pol.allow
     .map((p) => ({ regra: p, indirecao: regraDeIndirecao(p) }))
     .filter((x) => x.indirecao);
@@ -321,11 +321,11 @@ export function escaparCelulaMarkdown(valor) {
 
 export function relatorioMarkdown(pol, rel, origem = 'configuração colada') {
   const linhas = [
-    '# Agente Sem Shell — relatório de auditoria da política de comandos', '',
+    '# Agente Sem Shell, relatório de auditoria da política de comandos', '',
     `- Origem: ${origem}`,
     `- Formato detectado: ${pol.formato}`,
     `- Classificação: **${rel.tipo}**`,
-    `- Nota: **${rel.nota}/100** — veredito: **${rel.veredito}**`,
+    `- Nota: **${rel.nota}/100**, veredito: **${rel.veredito}**`,
     `- Bateria adversarial v${rel.bateria.versao} (${rel.bateria.fonte}): ${rel.resumo.permitidos} permitidos, ${rel.resumo.perguntados} perguntados, ${rel.resumo.negados} negados de ${rel.resumo.total}. Nenhum comando foi executado; só a decisão da política foi simulada.`,
     '', '## Achados', '',
   ];

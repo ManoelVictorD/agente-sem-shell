@@ -8,12 +8,12 @@ describe('estados da UI', () => {
     document.body.innerHTML = '<main id="app"></main><div id="toast"></div>';
     await import('../src/main.js');
     expect(document.body.textContent).toContain('Denylist não é proteção');
-    expect(document.body.textContent).toContain('EXPOSTO — SHELL ALCANÇÁVEL');
+    expect(document.body.textContent).toContain('EXPOSTO, SHELL ALCANÇÁVEL');
 
     const botoes = [...document.querySelectorAll('button')];
     botoes.find((b) => b.textContent === 'Exemplo allowlist').click();
     expect(document.body.textContent).toContain('AUDITANDO…');
-    await vi.waitFor(() => expect(document.body.textContent).toContain('PROTEGIDO — ALLOWLIST + APROVAÇÃO'));
+    await vi.waitFor(() => expect(document.body.textContent).toContain('PROTEGIDO, ALLOWLIST + APROVAÇÃO'));
 
     const area = document.querySelector('#config');
     area.value = '{quebrado';

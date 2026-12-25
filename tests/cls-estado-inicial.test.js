@@ -15,7 +15,7 @@ describe('CLS: estado inicial pré-renderizado', () => {
     expect(html).toContain('Denylist não é proteção. Seu agente sabe disso?');
     expect(html).toContain('id="config"');
     expect(html).toContain('id="resultado"');
-    expect(html).toContain('EXPOSTO — SHELL ALCANÇÁVEL');
+    expect(html).toContain('EXPOSTO, SHELL ALCANÇÁVEL');
     for (const acao of ['analisar', 'exemplo-denylist', 'exemplo-allowlist', 'exemplo-mcp', 'baixar-md', 'baixar-json']) {
       expect(html, acao).toContain(`data-acao="${acao}"`);
     }
