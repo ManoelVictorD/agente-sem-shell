@@ -90,11 +90,11 @@ try {
     console.error('FALHOU: o app não montou (hero ausente) — o check não vale.');
     process.exitCode = 2;
   } else {
-    const exposto = await page.getByText('EXPOSTO — SHELL ALCANÇÁVEL').count()
-      + await page.getByText('ATENÇÃO — AJUSTES NECESSÁRIOS').count();
+    const exposto = await page.getByText('EXPOSTO, SHELL ALCANÇÁVEL').count()
+      + await page.getByText('ATENÇÃO, AJUSTES NECESSÁRIOS').count();
     await page.getByRole('button', { name: 'Exemplo allowlist' }).click();
     await page.waitForTimeout(500);
-    const protegido = await page.getByText('PROTEGIDO — ALLOWLIST + APROVAÇÃO').count();
+    const protegido = await page.getByText('PROTEGIDO, ALLOWLIST + APROVAÇÃO').count();
     await page.getByRole('button', { name: 'Exemplo MCP com shell' }).click();
     await page.waitForTimeout(500);
     const mcp = await page.getByText('sobe um shell').count();
