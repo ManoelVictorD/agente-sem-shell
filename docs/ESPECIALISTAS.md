@@ -102,3 +102,29 @@ temas de operação, subida, saúde, diagnóstico, rollback e escalação,
 com comandos e caminhos reais desta stack, preservando o conteúdo
 válido anterior. Verificação local pela função `runbook_operacao_ok`
 do detector endurecido antes do push, sem tema faltante.
+
+## ESP-15 a ESP-21, vereditos de 2026-12-26
+
+Denylist não é proteção, diz o título; a passada conferiu se o resto
+da casa sustenta a mesma honestidade.
+
+- ESP-15: N/A nomeado. A página avalia comandos em texto e não exibe
+  imagem de conteúdo; ícones e capturas do manifesto ficam fora do
+  fluxo de leitura. Sem imagem, srcset não se aplica.
+- ESP-16: PASSA. Título único e direto, nomeando o produto e a tese;
+  página única, sem troca de vista com endereço próprio.
+- ESP-17: PASSA com correção. A varredura achou o registro do service
+  worker falhando em silêncio; o catch agora declara que o avaliador
+  roda sem cache offline. Nenhum outro bloco vazio restou, e os que
+  restam justificam a decisão em comentário.
+- ESP-18: PASSA com correção. `.env.example` novo documenta os
+  caminhos de navegador dos scripts e o CI da plataforma; o
+  avaliador em si não lê ambiente nenhum.
+- ESP-19: PASSA. Dependency review presente no ci.yml, restrito a
+  pull request, action por SHA completo registrada no actions.lock,
+  reprovando vulnerabilidade alta ou crítica em dependência mexida.
+- ESP-20: PASSA com correção. O SLO ganhou o critério de chamado
+  amarrado ao risco do produto: veredito invertido no ar, liberando
+  comando que devia bloquear, é o que aciona uma pessoa.
+- ESP-21: N/A nomeado. Não há modelo nem treino; a política de
+  comandos é regra determinística auditável, sem inferência.

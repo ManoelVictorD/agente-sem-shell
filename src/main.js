@@ -199,5 +199,5 @@ if (location.hash.length > 1) {
 }
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js').catch(() => { /* service worker é opcional: o avaliador de comandos roda sem cache offline */ });
 }
