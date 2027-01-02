@@ -128,3 +128,29 @@ da casa sustenta a mesma honestidade.
   comando que devia bloquear, é o que aciona uma pessoa.
 - ESP-21: N/A nomeado. Não há modelo nem treino; a política de
   comandos é regra determinística auditável, sem inferência.
+
+## Rotacao de especialistas de 2027-01-02, itens novos da A208
+
+Ponto de partida verificado: HEAD 9716556f9c30cc49d6d184a7bd3cea626877bc06. O auditor de politica de
+comandos foi conferido regra a regra, da allowlist ao codigo de saida
+que o CI consome.
+
+- Desktop, ESP-08: N/A nomeado. O produto roda como pagina e como
+  CLI de auditoria; nao existe casca Electron baixando arquivo por
+  sessao de navegador embutido.
+- Embarcado, ESP-09: N/A nomeado. Nenhum dispositivo e provisionado
+  aqui; o objeto auditado e texto de configuracao de agente.
+- Confiabilidade, ESP-10: PASSA. `docs/SLO.md` ganhou a degradacao
+  graciosa da demonstracao: bateria parcial sinalizada quando a
+  configuracao colada e grande demais para auditar inteira de uma vez.
+- Ofensiva, ESP-11: N/A nomeado. Quem usa nao faz login; sem cookie
+  de sessao emitido antes de autenticar, fixacao de sessao nao tem
+  onde acontecer.
+- Defensiva, ESP-12: PASSA. O reaproveitamento de Vite, Vitest e
+  axe-core, todos so de desenvolvimento, esta registrado em
+  `docs/REUSO-SOFTWARE.md` com procedencia e revisao de conformidade.
+- Privacidade, ESP-13: N/A nomeado. A politica colada e analisada no
+  aparelho de quem cola; nenhum controlador trata dado pessoal de
+  terceiro neste fluxo.
+- Qualidade, ESP-14: PASSA. Cobertura de instrucoes de `decidir` e
+  `casaPadrao` em teste executavel novo, inventario no cabecalho.

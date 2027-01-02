@@ -19,3 +19,16 @@ ou correção da política) e impacto visível para quem avalia comandos
 de agente. Uptime falhando uma vez e se recuperando, link externo
 lento ou ruído visual ficam na issue do monitoramento, sem escalar.
 Alerta repetido da mesma causa já registrada também não chama.
+
+## Modo degradado da auditoria, 2027-01-02
+
+Gatilho: configuracao colada muito grande ou bateria de casos com
+erro de leitura em parte das regras. Reducao: audita primeiro o
+subconjunto de regras de negacao e indirecao, que e onde mora o
+risco, e entrega relatorio parcial nomeando as regras nao avaliadas.
+Limite aceito: nota parcial nunca e apresentada como nota final.
+Sinalizacao: cabecalho do relatorio declara parcial e lista o que
+ficou de fora. Exercicio: testes de politica vazia e de padrao
+invalido cobrem o caminho; retorno ao completo ao colar a
+configuracao inteira legivel. Sem laco de realimentacao: degradar
+reduz trabalho por pedido, nao dispara nova auditoria automatica.

@@ -13,3 +13,7 @@
   usuário configurar explicitamente.
 - **Direitos:** apagar os dados locais do navegador encerra o
   tratamento local; dúvidas pelo canal do SECURITY.md.
+
+## Fronteira do artigo 44, 2027-01-02
+
+Configuracao de agente colada e analisada no aparelho de quem cola, sem envio e sem conta; nenhum controlador trata dado pessoal de terceiro, artigo 44 N/A nomeado em 2027-01-02.
